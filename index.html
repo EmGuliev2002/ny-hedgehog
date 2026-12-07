@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>До Нового Года осталось — Новогодний отсчет</title>
+  <meta name="description" content="Праздничный обратный отсчет до Нового года с уютным зимним фоном, падающим снегом и выбором тем.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="scene__frame">
+      <img
+        src="./assets/bg-hero.jpg"
+        alt=""
+        class="scene__bg"
+        width="1376"
+        height="768"
+        fetchpriority="high"
+        decoding="async"
+      >
+      <svg class="scene__fx" viewBox="0 0 1376 768" preserveAspectRatio="none">
+        <defs>
+          <filter id="fx-blur-sm" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="4"/>
+          </filter>
+          <filter id="fx-blur-md" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+          <radialGradient id="warm-glow">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="cool-glow">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Тёплое дыхание света в окнах домика -->
+        <g class="cabin-windows" filter="url(#fx-blur-md)">
+          <ellipse class="cabin-glow cabin-glow--1" cx="163" cy="446" rx="22" ry="26" fill="url(#warm-glow)"/>
+          <ellipse class="cabin-glow cabin-glow--2" cx="142" cy="542" rx="22" ry="28" fill="url(#warm-glow)"/>
+          <ellipse class="cabin-glow cabin-glow--3" cx="242" cy="536" rx="24" ry="26" fill="url(#warm-glow)"/>
+          <ellipse class="cabin-glow cabin-glow--4" cx="342" cy="536" rx="20" ry="24" fill="url(#warm-glow)"/>
+        </g>
+
+        <!-- Дымок из трубы домика -->
+        <g class="chimney-smoke" filter="url(#fx-blur-md)">
+          <ellipse class="smoke-puff smoke-puff--1" cx="248" cy="340" rx="14" ry="10" fill="rgba(226, 232, 240, 0.55)"/>
+          <ellipse class="smoke-puff smoke-puff--2" cx="252" cy="336" rx="18" ry="12" fill="rgba(226, 232, 240, 0.45)"/>
+          <ellipse class="smoke-puff smoke-puff--3" cx="246" cy="338" rx="16" ry="11" fill="rgba(226, 232, 240, 0.5)"/>
+        </g>
+
+        <!-- Пар от кружки ёжика -->
+        <g class="mug-steam" filter="url(#fx-blur-sm)">
+          <path class="steam-wisp steam-wisp--1" d="M720 562 C712 538, 734 518, 724 492 C716 472, 732 452, 726 432" fill="none" stroke="rgba(255, 255, 255, 0.72)" stroke-width="5" stroke-linecap="round"/>
+          <path class="steam-wisp steam-wisp--2" d="M732 564 C740 540, 720 520, 730 494 C738 474, 722 454, 728 434" fill="none" stroke="rgba(224, 242, 254, 0.65)" stroke-width="4.5" stroke-linecap="round"/>
+          <path class="steam-wisp steam-wisp--3" d="M726 560 C718 542, 737 524, 727 500 C719 482, 733 464, 727 444" fill="none" stroke="rgba(255, 255, 255, 0.6)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- Мерцающие огоньки гирлянд на ёлках -->
+        <g class="tree-lights">
+          <!-- Левая большая ёлка -->
+          <circle class="tree-light tl-1" cx="76" cy="306" r="14" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-2" cx="118" cy="368" r="15" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-3" cx="62" cy="432" r="16" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-4" cx="144" cy="466" r="15" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-5" cx="92" cy="542" r="17" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-2" cx="182" cy="340" r="12" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-4" cx="212" cy="388" r="12" fill="url(#warm-glow)"/>
+
+          <!-- Средняя ёлка за домиком -->
+          <circle class="tree-light tl-3" cx="426" cy="392" r="12" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-1" cx="408" cy="452" r="13" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-5" cx="446" cy="474" r="12" fill="url(#warm-glow)"/>
+
+          <!-- Ёлки справа -->
+          <circle class="tree-light tl-2" cx="958" cy="378" r="13" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-4" cx="926" cy="442" r="14" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-1" cx="984" cy="482" r="15" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-3" cx="944" cy="534" r="14" fill="url(#warm-glow)"/>
+
+          <circle class="tree-light tl-5" cx="1142" cy="296" r="13" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-2" cx="1178" cy="364" r="14" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-4" cx="1116" cy="418" r="14" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-1" cx="1208" cy="452" r="15" fill="url(#warm-glow)"/>
+
+          <!-- Правые заснеженные ветки -->
+          <circle class="tree-light tl-3" cx="1272" cy="148" r="14" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-5" cx="1246" cy="224" r="15" fill="url(#warm-glow)"/>
+          <circle class="tree-light tl-1" cx="1312" cy="256" r="14" fill="url(#warm-glow)"/>
+        </g>
+
+        <!-- Искры / звёзды на небе -->
+        <g class="sky-twinkles">
+          <circle class="sky-twinkle st-1" cx="184" cy="96" r="9" fill="url(#cool-glow)"/>
+          <circle class="sky-twinkle st-2" cx="392" cy="64" r="10" fill="url(#warm-glow)"/>
+          <circle class="sky-twinkle st-3" cx="628" cy="78" r="8" fill="url(#cool-glow)"/>
+          <circle class="sky-twinkle st-4" cx="842" cy="58" r="11" fill="url(#warm-glow)"/>
+          <circle class="sky-twinkle st-1" cx="1064" cy="92" r="9" fill="url(#cool-glow)"/>
+          <circle class="sky-twinkle st-3" cx="1186" cy="136" r="10" fill="url(#warm-glow)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="scene__vignette"></div>
+    <canvas id="snow-canvas" class="scene__snow"></canvas>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar__controls" role="toolbar" aria-label="Настройки отображения">
+      <div class="action-group">
+        <label class="tz-select-wrap" for="tz-select">
+          <span class="sr-only">Часовой пояс</span>
+          <svg class="icon tz-select-wrap__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <select id="tz-select" name="timezone" class="tz-select">
+            <button type="button" class="tz-select__btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <selectedcontent></selectedcontent>
+            </button>
+          </select>
+        </label>
+
+        <button type="button" id="snow-toggle" class="pill-btn icon-btn" aria-label="Пауза анимации">
+          <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span id="snow-toggle-label">Эффекты: вкл</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="countdown-hero" aria-labelledby="countdown-title">
+      <div class="title-row">
+        <svg class="title-flake" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1 id="countdown-title" class="hero-title">
+          До Нового <span id="target-year">2027</span> года осталось:
+        </h1>
+        <svg class="title-flake" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div id="countdown-grid" class="countdown-grid" role="timer" aria-live="off">
+        <article class="time-card time-card--days" data-unit="days">
+          <div class="snow-cap" aria-hidden="true"></div>
+          <svg class="card-flake card-flake--tr" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="card-flake card-flake--bl" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="time-card__value" id="val-days">00</div>
+          <div class="time-card__label" id="lbl-days">Дней</div>
+        </article>
+
+        <article class="time-card time-card--hours" data-unit="hours">
+          <div class="snow-cap" aria-hidden="true"></div>
+          <svg class="card-flake card-flake--tr" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="card-flake card-flake--bl" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="time-card__value" id="val-hours">00</div>
+          <div class="time-card__label" id="lbl-hours">Часов</div>
+        </article>
+
+        <article class="time-card time-card--minutes" data-unit="minutes">
+          <div class="snow-cap" aria-hidden="true"></div>
+          <svg class="card-flake card-flake--tr" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="card-flake card-flake--bl" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="time-card__value" id="val-minutes">00</div>
+          <div class="time-card__label" id="lbl-minutes">Минут</div>
+        </article>
+
+        <article class="time-card time-card--seconds" data-unit="seconds">
+          <div class="snow-cap" aria-hidden="true"></div>
+          <svg class="card-flake card-flake--tr" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="card-flake card-flake--bl" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="time-card__value" id="val-seconds">00</div>
+          <div class="time-card__label" id="lbl-seconds">Секунд</div>
+        </article>
+      </div>
+
+      <div id="celebration-banner" class="celebration-banner" hidden>
+        <p class="celebration-banner__text">С Новым <span id="celebrated-year">2027</span> годом!</p>
+        <button type="button" id="next-year-btn" class="pill-btn is-active">
+          Отсчет до следующего года
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
