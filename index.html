@@ -116,22 +116,25 @@
   <header class="topbar">
     <div class="topbar__controls" role="toolbar" aria-label="Настройки отображения">
       <div class="action-group">
-        <label class="tz-select-wrap" for="tz-select">
-          <span class="sr-only">Часовой пояс</span>
+        <div class="tz-select-wrap">
+          <label class="sr-only" for="tz-select">Часовой пояс</label>
           <svg class="icon tz-select-wrap__icon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
             <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <select id="tz-select" name="timezone" class="tz-select">
-            <button type="button" class="tz-select__btn">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
-                <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <selectedcontent></selectedcontent>
-            </button>
-          </select>
-        </label>
+          <select id="tz-select" name="timezone" class="tz-select"></select>
+        </div>
+
+        <button type="button" id="tz-dialog-trigger" class="pill-btn tz-dialog-trigger" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span id="tz-dialog-label" class="tz-dialog-trigger__label">Часовой пояс</span>
+          <svg class="icon tz-dialog-trigger__chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
 
         <button type="button" id="snow-toggle" class="pill-btn icon-btn" aria-label="Пауза анимации">
           <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true">
@@ -215,6 +218,28 @@
       </div>
     </section>
   </main>
+
+  <dialog id="tz-dialog" class="tz-dialog" closedby="any" aria-labelledby="tz-dialog-title">
+    <div class="tz-dialog__header">
+      <h2 id="tz-dialog-title" class="tz-dialog__title">Часовой пояс</h2>
+      <button type="button" id="tz-dialog-close" class="tz-dialog__close" aria-label="Закрыть">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="tz-dialog__search-wrap">
+      <input
+        type="search"
+        id="tz-search"
+        class="tz-dialog__search"
+        placeholder="Поиск города или UTC..."
+        aria-label="Поиск часового пояса"
+        autocomplete="off"
+      >
+    </div>
+    <div id="tz-list" class="tz-list" role="listbox" aria-label="Список часовых поясов"></div>
+  </dialog>
 
   <script type="module" src="./script.js"></script>
 </body>

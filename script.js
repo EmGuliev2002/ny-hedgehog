@@ -16,6 +16,12 @@ const els = {
   banner: document.getElementById('celebration-banner'),
   nextYearBtn: document.getElementById('next-year-btn'),
   tzSelect: document.getElementById('tz-select'),
+  tzDialog: document.getElementById('tz-dialog'),
+  tzDialogTrigger: document.getElementById('tz-dialog-trigger'),
+  tzDialogLabel: document.getElementById('tz-dialog-label'),
+  tzDialogClose: document.getElementById('tz-dialog-close'),
+  tzSearch: document.getElementById('tz-search'),
+  tzList: document.getElementById('tz-list'),
   snowToggle: document.getElementById('snow-toggle'),
   snowToggleLabel: document.getElementById('snow-toggle-label'),
   canvas: document.getElementById('snow-canvas'),
@@ -35,9 +41,10 @@ const els = {
 
 const state = {
   tz: localStorage.getItem(TZ_KEY) || null,
+  tzItems: [],
   forceNextYear: false,
   lastValues: {},
-  snowRunning: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  snowRunning: true,
 };
 
 function formatUnitLabel(unit, value) {
@@ -97,8 +104,26 @@ function populateTimeZones(activeTz) {
   });
 
   items.sort((a, b) => a.offsetNs - b.offsetNs || a.label.localeCompare(b.label));
+  state.tzItems = items;
 
   const frag = document.createDocumentFragment();
+
+  if (
+    typeof CSS !== 'undefined'
+    && CSS.supports('appearance', 'base-select')
+    && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  ) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tz-select__btn';
+    btn.innerHTML =
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      '<path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg><selectedcontent></selectedcontent>';
+    frag.appendChild(btn);
+  }
+
   for (const item of items) {
     const opt = document.createElement('option');
     opt.value = item.tz;
@@ -106,7 +131,57 @@ function populateTimeZones(activeTz) {
     frag.appendChild(opt);
   }
   els.tzSelect.appendChild(frag);
-  els.tzSelect.value = activeTz;
+  syncTimeZoneUI(activeTz);
+}
+
+function syncTimeZoneUI(tz) {
+  els.tzSelect.value = tz;
+  els.tzSelect.title = `Часовой пояс: ${tz}`;
+  const current = state.tzItems.find((item) => item.tz === tz);
+  els.tzDialogLabel.textContent = current ? current.label : tz;
+  els.tzDialogTrigger.title = `Часовой пояс: ${tz}`;
+}
+
+function selectTimeZone(tz) {
+  state.tz = tz;
+  localStorage.setItem(TZ_KEY, tz);
+  state.forceNextYear = false;
+  syncTimeZoneUI(tz);
+  updateCountdown();
+}
+
+function renderTzList(query = '') {
+  const normalized = query.trim().toLowerCase();
+  const filtered = normalized
+    ? state.tzItems.filter(
+        (item) =>
+          item.label.toLowerCase().includes(normalized) ||
+          item.tz.toLowerCase().includes(normalized)
+      )
+    : state.tzItems;
+
+  els.tzList.textContent = '';
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'tz-list__empty';
+    empty.textContent = 'Ничего не найдено';
+    els.tzList.appendChild(empty);
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const item of filtered) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tz-option';
+    btn.setAttribute('role', 'option');
+    btn.dataset.tz = item.tz;
+    btn.setAttribute('aria-selected', String(item.tz === state.tz));
+    btn.textContent = item.label;
+    frag.appendChild(btn);
+  }
+  els.tzList.appendChild(frag);
 }
 
 function updateCountdown() {
@@ -119,7 +194,6 @@ function updateCountdown() {
     els.titleRow.hidden = true;
     els.grid.hidden = true;
     els.banner.hidden = false;
-    els.tzSelect.title = `Часовой пояс: ${tz}`;
     return;
   }
 
@@ -150,17 +224,53 @@ function updateCountdown() {
   updateValue('hours', remaining.hours);
   updateValue('minutes', remaining.minutes);
   updateValue('seconds', remaining.seconds);
-
-  els.tzSelect.title = `Часовой пояс: ${tz}`;
 }
 
 function initControls() {
   els.tzSelect.addEventListener('change', (e) => {
-    state.tz = e.target.value;
-    localStorage.setItem(TZ_KEY, state.tz);
-    state.forceNextYear = false;
-    updateCountdown();
+    selectTimeZone(e.target.value);
   });
+
+  els.tzDialogTrigger.addEventListener('click', () => {
+    els.tzSearch.value = '';
+    renderTzList('');
+    els.tzDialog.showModal();
+    const activeOption = els.tzList.querySelector('[aria-selected="true"]');
+    if (activeOption) {
+      activeOption.scrollIntoView({ block: 'center' });
+    }
+  });
+
+  els.tzDialogClose.addEventListener('click', () => {
+    els.tzDialog.close();
+  });
+
+  els.tzSearch.addEventListener('input', (e) => {
+    renderTzList(e.target.value);
+  });
+
+  els.tzList.addEventListener('click', (e) => {
+    const btn = e.target.closest('.tz-option');
+    if (!btn) return;
+    selectTimeZone(btn.dataset.tz);
+    els.tzDialog.close();
+  });
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = (e) => {
+      const r = els.tzDialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    els.tzDialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e);
+    });
+    els.tzDialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e)) {
+        els.tzDialog.close();
+      }
+    });
+  }
 
   els.nextYearBtn.addEventListener('click', () => {
     state.forceNextYear = true;
